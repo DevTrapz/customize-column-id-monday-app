@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 import mondaySdk from "monday-sdk-js";
-import ColumnSetting from "./components/ColumnSetting";
+import Form from "./views/Form";
 import { ThemeProvider } from "@vibe/core";
+
 const monday = mondaySdk();
 
 const App = () => {
@@ -18,12 +19,16 @@ const App = () => {
   }, []);
 
   return (
-    <ThemeProvider
-      themeConfig={context && context.themeConfig}
-      systemTheme={context && context.theme}
-    >
-      <ColumnSetting> </ColumnSetting>
-    </ThemeProvider>
+    <>
+      {context && (
+        <ThemeProvider
+          themeConfig={context.themeConfig}
+          systemTheme={context.theme}
+        >
+          <Form boardId={context.boardId} />
+        </ThemeProvider>
+      )}
+    </>
   );
 };
 

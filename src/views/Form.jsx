@@ -1,0 +1,94 @@
+import { Toast, Dropdown, Flex } from "@vibe/core";
+import { Button, TextField } from "@vibe/core";
+import { useEffect, useState } from "react";
+import { dropdownOptions as options } from "../utils/dropdownOptions";
+import useSubmission from "../hooks/useSubmission";
+
+const Form = ({ boardId }) => {
+  const [formData, setFormData] = useState({
+    boardId: boardId,
+    columnType: null,
+    columnId: null,
+    columnLabel: null,
+  });
+  const [submission, setSubmission] = useSubmission();
+  const [displayToast, setToastDisplay] = useState(false);
+
+  useEffect(() => {
+    if (submission.success) setToastDisplay(true);
+  }, [submission]);
+  return (
+    <Flex
+      direction="row"
+      justify="center"
+      style={{
+        margin: "16px",
+      }}
+    >
+      <Flex
+        direction="column"
+        gap={8}
+        style={{
+          alignItems: "end",
+          margin: "16px",
+        }}
+      >
+        <div
+          style={{
+            width: "300px",
+          }}
+        >
+          <Dropdown
+            label="Column Type"
+            placeholder="Select a column"
+            options={options}
+            size="medium"
+            onChange={(e) => {
+              setFormData({
+                ...formData,
+                columnType: e.value,
+                columnLabel: e.label,
+              });
+            }}
+          />
+        </div>
+        <TextField
+          iconName
+          id="column-id"
+          placeholder="column_id"
+          showCharCount
+          title="Column Id"
+          onChange={(value) => {
+            setFormData({ ...formData, columnId: value });
+          }}
+        ></TextField>
+        <Button
+          id="column-copy"
+          ariaLabel="Copy column"
+          disabled={
+            formData.columnId == null || (formData.columnType == null && true)
+          }
+          onClick={() => {
+            setSubmission(formData);
+          }}
+        >
+          Create column
+        </Button>
+        {displayToast && (
+          <Toast
+            id="success-message"
+            onClose={() => {
+              setToastDisplay(false);
+            }}
+            open
+            type={submission.success ? "positive" : "negative"}
+          >
+            {submission.message}
+          </Toast>
+        )}
+      </Flex>
+    </Flex>
+  );
+};
+
+export default Form;
