@@ -15,7 +15,8 @@
   },
   "dependencies": {
     "@mondaycom/apps-sdk": "^2.1.2",
-    "@vibe/core": "^3.19.0",
+    "@vibe/core": "^3.83.4",
+    "@vibe/icons": "^1.16.0",
     "monday-sdk-js": "^0.5.7"
   },
   "eslintConfig": {
