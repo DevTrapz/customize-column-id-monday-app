@@ -1,5 +1,6 @@
-import { Toast, Dropdown, Flex } from "@vibe/core";
-import { Button, TextField } from "@vibe/core";
+import { Dropdown } from "@vibe/core/next";
+import { Info } from "@vibe/icons";
+import { Button, TextField, Toast, Flex } from "@vibe/core";
 import { useEffect, useState } from "react";
 import { dropdownOptions as options } from "../utils/dropdownOptions";
 import useSubmission from "../hooks/useSubmission";
@@ -15,8 +16,15 @@ const Form = ({ boardId }) => {
   const [displayToast, setToastDisplay] = useState(false);
 
   useEffect(() => {
-    if (submission.success) setToastDisplay(true);
+    if (submission.success != null) setToastDisplay(true);
   }, [submission]);
+
+  const isColumnIdValid = () => {
+    return (
+      (formData.columnId && /^(?!.*_m)[a-z_0-9]+$/.test(formData.columnId)) ||
+      formData.columnId == null
+    );
+  };
   return (
     <Flex
       direction="row"
@@ -42,31 +50,36 @@ const Form = ({ boardId }) => {
             label="Column Type"
             placeholder="Select a column"
             options={options}
-            size="medium"
+            size="small"
             onChange={(e) => {
               setFormData({
                 ...formData,
-                columnType: e.value,
-                columnLabel: e.label,
+                columnType: e?.value,
+                columnLabel: e?.label,
               });
             }}
           />
         </div>
         <TextField
-          iconName
           id="column-id"
           placeholder="column_id"
           showCharCount
           title="Column Id"
+          iconTooltipContent="Only lowercase charaters, numbers, and underscores are allowed"
+          iconName={Info}
           onChange={(value) => {
             setFormData({ ...formData, columnId: value });
           }}
+          maxLength={20}
+          validation={!isColumnIdValid() && { status: "error" }}
         ></TextField>
         <Button
           id="column-copy"
           ariaLabel="Copy column"
           disabled={
-            formData.columnId == null || (formData.columnType == null && true)
+            formData.columnId == null ||
+            (formData.columnType == null && true) ||
+            !isColumnIdValid()
           }
           onClick={() => {
             setSubmission(formData);
